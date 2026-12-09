@@ -22,4 +22,4 @@
 
 ## Orbita 3
 
-- Enlace a la [orbita 2](https://github.com/DayronTorresYegua/ProyectoInterfaces/blob/main/ORBITA3.md)
+- Enlace a la [orbita 3](https://github.com/DayronTorresYegua/ProyectoInterfaces/blob/main/ORBITA3.md)
