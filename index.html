@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Clase</title>
+        <link rel="stylesheet" href="css/main.css">
+        <script defer src="js/tema.js"></script>
+        <script type="module" src="js/main.js"></script>
+    </head>
+    <body>
+        <header>
+            <nav class="header" aria-label="Principal">
+                <ul class="header__list header__list--wrap">
+                    <li class="header__item">
+                        <a href="index.html" aria-current="page"><img class="header__logo" src="assets/icono.png" alt="Inicio"></a>
+                    </li>
+                    <li class="header__item">
+                        <a class="header__link" href="pages/registroEscritorio.html">Registro</a>
+                    </li>
+                    <li class="header__item">
+                        <a class="header__link" href="pages/inicioSesionEscritorio.html">Inicio de sesión</a>
+                    </li>
+                    <li class="header__item">
+                        <a class="header__link" href="pages/creacionHotelEscritorio.html">Crear hotel</a>
+                    </li>
+                    <li class="header__item">
+                        <a class="header__link" href="pages/panelGestionJefeEscritorio.html">Panel de gestión</a>
+                    </li>
+                    <li class="header__item">
+                        <a class="header__link" href="pages/tareasEmpleadoEscritorio.html">Tareas</a>
+                    </li>
+                    <li class="header__item">
+                        <a class="header__link" href="componentes.html">Componentes</a>
+                    </li>
+                    <li class="header__item header__item--end">
+                        <button class="header__theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false">
+                            <img class="header__theme-icon" src="assets/luna.png" alt="modo-oscuro">
+                        </button>
+                    </li>
+                    <li class="header__item">
+                        <p class="header__user">Usuario</p>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main class="dashboard">
+            <h1>Bienvenido, Usuario</h1>
+            <section aria-labelledby="titulo-mis-hoteles">
+                <h2 id="titulo-mis-hoteles">Mis hoteles</h2>
+                <article class="hotel-card">
+                    <h3 class="hotel-card__title">Hotel asignado</h3>
+                    <footer class="hotel-card__actions">
+                        <a class="button button--primary button--block" id="acceder-hotel" href="pages/tareasEmpleadoEscritorio.html">Acceder</a>
+                    </footer>
+                </article>
+            </section>
+        </main>
+    </body>
+</html>

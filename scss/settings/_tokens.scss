@@ -1,0 +1,83 @@
+@use "../tools/functions" as *;
+
+$primitives: (
+    "white": #ffffff,
+    "blue-400": #ccdeff,
+    "blue-500": #092ed7,
+    "blue-700": #10264f
+);
+
+$semantic: (
+    "primary-color": "blue-500",
+    "surface-color": "blue-400",
+    "accent-color": "blue-700",
+    "background-color": "white",
+    "color-text-primary": "blue-700",
+    "color-text-secondary": "blue-400",
+    "color-text-on-primary": "white",
+    "color-border": "blue-700"
+);
+
+$semantic-dark: (
+    "primary-color": "blue-400",
+    "surface-color": "blue-500",
+    "accent-color": "blue-400",
+    "background-color": "blue-700",
+    "color-text-primary": "blue-400",
+    "color-text-secondary": "blue-400",
+    "color-text-on-primary": "blue-700",
+    "color-border": "blue-500"
+);
+
+$radius: (
+    "radius8": rem(8px),
+    "radius16": rem(16px)
+);
+
+$spacing: (
+    "space-4": rem(4px),
+    "space-8": rem(8px),
+    "space-12": rem(12px),
+    "space-16": rem(16px),
+    "space-24": rem(24px),
+    "space-32": rem(32px),
+    "space-40": rem(40px),
+    "space-48": rem(48px),
+    "space-76": rem(76px),
+    "space-96": rem(96px),
+    "space-112": rem(112px),
+    "space-176": rem(176px)
+);
+
+$sizes: (
+    "size-icon": rem(24px),
+    "size-logo": rem(64px),
+    "button-min-height": rem(44px),
+    "button-min-height-large": rem(72px),
+    "panel-max-width": rem(1152px)
+);
+
+$typography: (
+    "font-size-16": rem(16px),
+    "font-size-20": rem(20px),
+    "font-size-24": rem(24px),
+    "font-size-32": rem(32px),
+    "font-size-36": rem(36px),
+    "font-size-40": rem(40px),
+    "font-size-44": rem(44px),
+    "font-size-48": rem(48px),
+    "font-size-56": rem(56px),
+    "line-height-20": rem(20px),
+    "line-height-24": rem(24px),
+    "line-height-32": rem(32px),
+    "line-height-40": rem(40px),
+    "line-height-48": rem(48px),
+    "line-height-56": rem(56px),
+    "line-height-64": rem(64px),
+    "font-weight-regular": 400,
+    "font-weight-medium": 500,
+    "font-weight-bold": 700
+);
+
+$icon-theme-mode-light: "Light";
+$icon-theme-mode-dark: "Dark";

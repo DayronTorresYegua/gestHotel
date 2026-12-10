@@ -1,0 +1,24 @@
+@use "sass:map";
+@use "tokens";
+
+:root {
+    @each $name, $primitive in tokens.$semantic {
+        --#{$name}: #{map.get(tokens.$primitives, $primitive)};
+    }
+
+    @each $group in tokens.$radius, tokens.$typography, tokens.$spacing, tokens.$sizes {
+        @each $name, $value in $group {
+            --#{$name}: #{$value};
+        }
+    }
+
+    --icon-theme-mode: #{tokens.$icon-theme-mode-light};
+}
+
+:root[data-theme="dark"] {
+    @each $name, $primitive in tokens.$semantic-dark {
+        --#{$name}: #{map.get(tokens.$primitives, $primitive)};
+    }
+
+    --icon-theme-mode: #{tokens.$icon-theme-mode-dark};
+}

@@ -1,0 +1,56 @@
+.form-card {
+    --form-card-max-width: 30rem;
+    --form-card-border-width: 2px;
+
+    width: min(calc(100% - var(--space-32)), var(--form-card-max-width));
+    margin: var(--space-40) auto;
+    padding: var(--space-24);
+    border: var(--form-card-border-width) solid var(--accent-color);
+    border-radius: var(--radius16);
+    background-color: var(--background-color);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-24);
+}
+
+.form-card__title {
+    padding: 0;
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-32);
+}
+
+.form-card__description {
+    margin-block-start: var(--space-12);
+}
+
+.form-card__form {
+    display: grid;
+    gap: var(--space-16);
+    margin-block-start: var(--space-40);
+}
+
+.form-card__submit {
+    margin-block-start: var(--space-12);
+    border-color: transparent;
+    padding: var(--space-8) var(--space-16);
+}
+
+.form-card__footer {
+    display: grid;
+    justify-items: center;
+    margin-block-start: var(--space-12);
+    text-align: center;
+}
+
+.form-card__link {
+    color: var(--primary-color);
+    font-weight: var(--font-weight-bold);
+    text-underline-offset: 0.15em;
+}
+
+.form-card__submit:focus-visible,
+.form-card__link:focus-visible {
+    outline: var(--form-card-border-width) solid var(--primary-color);
+    outline-offset: var(--space-4);
+}

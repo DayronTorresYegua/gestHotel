@@ -1,0 +1,28 @@
+.tarea {
+    display: grid;
+    justify-items: start;
+    align-items: start;
+    gap: var(--space-16);
+    line-height: var(--line-height-24);
+}
+
+.tareas .tarea {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    row-gap: normal;
+}
+
+.tarea__titulo {
+    padding: 0;
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-32);
+}
+
+.tarea__estado {
+    font-weight: var(--font-weight-medium);
+}
+
+.tarea__boton {
+    padding: var(--space-12) var(--space-16);
+}

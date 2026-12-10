@@ -1,0 +1,28 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius8);
+    font: inherit;
+    cursor: pointer;
+}
+
+.button--primary {
+    background-color: var(--primary-color);
+    color: var(--color-text-on-primary);
+}
+
+.button--primary:hover {
+    background-color: var(--surface-color);
+    color: var(--color-text-primary);
+}
+
+.button--block {
+    width: 100%;
+}
+
+.button__icon {
+    margin-inline-start: var(--space-8);
+}
