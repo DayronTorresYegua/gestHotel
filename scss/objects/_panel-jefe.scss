@@ -22,6 +22,28 @@
     min-height: var(--button-min-height);
 }
 
+@media (max-width: 48rem) {
+    .panel-jefe {
+        margin-block-start: clamp(var(--space-40), 9svh, var(--space-76));
+        padding-inline: var(--space-8);
+    }
+
+    .panel-jefe__titulo {
+        font-size: var(--font-size-32);
+        margin-block-end: clamp(var(--space-48), 12svh, var(--space-112));
+    }
+
+    .panel-jefe__acciones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-32);
+    }
+
+    .panel-jefe__boton {
+        min-height: 3.25rem;
+        overflow-wrap: anywhere;
+    }
+}
+
 @media (min-width: 40rem) {
     .panel-jefe {
         width: min(80%, var(--panel-max-width));

@@ -53,3 +53,23 @@
     outline: var(--form-card-border-width) solid var(--primary-color);
     outline-offset: var(--space-4);
 }
+
+@media (max-width: 40rem) {
+    main > .form-card {
+        margin-block: clamp(var(--space-24), 9svh, var(--space-96)) var(--space-32);
+        padding: var(--space-24) clamp(var(--space-16), 5vw, var(--space-24));
+    }
+
+    .form-card__submit {
+        min-height: var(--button-min-height);
+    }
+
+    .form-card__link {
+        padding-block: var(--space-8);
+        text-decoration: underline;
+    }
+
+    .form-field__input::placeholder {
+        font-size: 0.875rem;
+    }
+}

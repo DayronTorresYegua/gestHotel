@@ -54,3 +54,24 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+@media (max-width: 40rem) {
+    .panel-tareas {
+        padding-inline: var(--space-8);
+    }
+
+    .panel-tareas__titulo {
+        margin-block-end: var(--space-32);
+        font-size: var(--font-size-32);
+    }
+
+    .panel-tareas__lista {
+        padding: clamp(var(--space-16), 7vw, var(--space-32));
+        overflow-wrap: anywhere;
+    }
+
+    .panel-tareas .tarea__boton {
+        width: 100%;
+        min-height: var(--button-min-height);
+    }
+}

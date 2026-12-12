@@ -45,3 +45,13 @@
     width: 100%;
     margin: 0;
 }
+
+@media (max-width: 40rem) {
+    .component-catalog {
+        overflow-wrap: anywhere;
+    }
+
+    .component-catalog h1 {
+        font-size: var(--font-size-32);
+    }
+}
