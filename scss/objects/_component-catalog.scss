@@ -6,25 +6,25 @@
     line-height: var(--line-height-body);
 }
 
-.component-catalog > section {
+.component-catalog__section {
     display: grid;
     gap: var(--space-12);
     padding-block-start: var(--space-16);
     border-block-start: 1px solid var(--color-border);
 }
 
-.component-catalog h1,
-.component-catalog h2 {
+.component-catalog__title,
+.component-catalog__section-title {
     line-height: var(--line-height-title);
 }
 
-.component-catalog h2 {
+.component-catalog__section-title {
     padding: 0;
     font-size: var(--font-size-24);
 }
 
 .component-catalog__examples,
-.component-catalog .tareas {
+.tareas--catalogo {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
     gap: var(--space-24);
@@ -37,16 +37,7 @@
     gap: var(--space-8);
 }
 
-.component-catalog__example > div {
-    width: 100%;
-}
-
-.component-catalog .form-card {
-    width: 100%;
-    margin: 0;
-}
-
-.component-catalog .hotel-card__actions {
+.component-catalog__example-content {
     width: 100%;
 }
 
@@ -55,7 +46,7 @@
         overflow-wrap: anywhere;
     }
 
-    .component-catalog h1 {
+    .component-catalog__title {
         font-size: var(--font-size-32);
     }
 }

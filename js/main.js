@@ -3,15 +3,21 @@ import {tareas} from './datos.js'
 document.addEventListener('DOMContentLoaded', () => {
     const menu = document.querySelector('.header__toggle');
     if (menu) {
+        const desplegable = document.getElementById(menu.getAttribute('aria-controls'));
+        const cambiarEstadoMenu = (abierto) => {
+            menu.setAttribute('aria-expanded', String(abierto));
+            desplegable.classList.toggle('header__dropdown--abierto', abierto);
+        };
+
         menu.addEventListener('click', () => {
             const abierto = menu.getAttribute('aria-expanded') === 'true';
-            menu.setAttribute('aria-expanded', String(!abierto));
+            cambiarEstadoMenu(!abierto);
         });
 
         const contenedorMenu = menu.closest('.header__menu');
         function cerrarSiFuera(event) {
             if (!contenedorMenu.contains(event.target)) {
-                menu.setAttribute('aria-expanded', 'false');
+                cambiarEstadoMenu(false);
             }
         }
 
@@ -19,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('focusin', cerrarSiFuera);
         contenedorMenu.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-                menu.setAttribute('aria-expanded', 'false');
+                cambiarEstadoMenu(false);
                 menu.focus();
             }
         });

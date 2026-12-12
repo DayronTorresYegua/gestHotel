@@ -18,9 +18,9 @@ const campos = [
 ];
 document.getElementById('catalogo-campos').append(...campos.map(crearCampo));
 
-crearFormularioRegistro({ nivelTitulo: 4, rutaPaginas: 'pages/' });
-crearFormularioInicioSesion({ nivelTitulo: 4, rutaPaginas: 'pages/', prefijoCampos: 'catalogo-login-' });
-crearFormularioCreacionHotel({ nivelTitulo: 4, prefijoCampos: 'catalogo-hotel-' });
+crearFormularioRegistro({ nivelTitulo: 4, rutaPaginas: 'pages/', enCatalogo: true });
+crearFormularioInicioSesion({ nivelTitulo: 4, rutaPaginas: 'pages/', prefijoCampos: 'catalogo-login-', enCatalogo: true });
+crearFormularioCreacionHotel({ nivelTitulo: 4, prefijoCampos: 'catalogo-hotel-', enCatalogo: true });
 
 const plantillaHotel = document.getElementById('catalogo-plantilla-hotel');
 const tarjetasHotel = document.getElementById('catalogo-tarjetas-hotel');
@@ -30,4 +30,4 @@ for (const ejemplo of tarjetasHotel.querySelectorAll('[data-rol]')) {
     ejemplo.append(tarjeta);
 }
 
-mostrarTareas(tareas.filter(tarea => !tarea.completada).slice(0, 1), { nivelTitulo: 3 });
+mostrarTareas(tareas.filter(tarea => !tarea.completada).slice(0, 1), { nivelTitulo: 3, enCatalogo: true });

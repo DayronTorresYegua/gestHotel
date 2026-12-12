@@ -25,7 +25,7 @@
     list-style: none;
 }
 
-.panel-tareas .tareas {
+.tareas--panel {
     --columnas: 1;
     --separacion: var(--space-40);
 
@@ -35,7 +35,7 @@
     gap: var(--space-48) var(--separacion);
 }
 
-.panel-tareas .tareas > li {
+.tareas__item--panel {
     flex-basis: calc((100% + var(--separacion)) / var(--columnas) - var(--separacion));
     min-width: 0;
 }
@@ -45,7 +45,7 @@
         width: min(80%, var(--panel-max-width));
     }
 
-    .panel-tareas .tareas {
+    .tareas--panel {
         --columnas: 2;
     }
 }
@@ -55,7 +55,7 @@
         padding-inline: clamp(var(--space-32), 8vw, var(--space-112));
     }
 
-    .panel-tareas .tareas {
+    .tareas--panel {
         --columnas: 3;
     }
 }

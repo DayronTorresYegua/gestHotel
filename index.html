@@ -13,43 +13,43 @@
             <nav class="header" aria-label="Principal">
                 <ul class="header__list header__list--wrap">
                     <li class="header__item">
-                        <a href="index.html" aria-current="page"><img class="header__logo" src="assets/icono.png" alt="Inicio"></a>
+                        <a class="header__logo-link" href="index.html" aria-current="page"><img class="header__logo" src="assets/icono.png" alt="Inicio"></a>
                     </li>
                     <li class="header__menu">
                         <button type="button" class="header__toggle" aria-label="Menú" aria-expanded="false" aria-controls="menu-principal">
-                            <span aria-hidden="true"></span>
+                            <span class="header__toggle-line" aria-hidden="true"></span>
                         </button>
                         <ul class="header__dropdown" id="menu-principal">
                             <li class="header__item">
-                                <a class="header__link" href="pages/registroEscritorio.html">Registro</a>
+                                <a class="header__link header__link--dropdown" href="pages/registroEscritorio.html">Registro</a>
                             </li>
                             <li class="header__item">
-                                <a class="header__link" href="pages/inicioSesionEscritorio.html">Inicio de sesión</a>
+                                <a class="header__link header__link--dropdown" href="pages/inicioSesionEscritorio.html">Inicio de sesión</a>
                             </li>
                             <li class="header__item">
-                                <a class="header__link" href="pages/creacionHotelEscritorio.html">Crear hotel</a>
+                                <a class="header__link header__link--dropdown" href="pages/creacionHotelEscritorio.html">Crear hotel</a>
                             </li>
                             <li class="header__item">
-                                <a class="header__link" href="pages/panelGestionJefeEscritorio.html">Panel de gestión</a>
+                                <a class="header__link header__link--dropdown" href="pages/panelGestionJefeEscritorio.html">Panel de gestión</a>
                             </li>
                             <li class="header__item">
-                                <a class="header__link" href="pages/tareasEmpleadoEscritorio.html">Tareas</a>
+                                <a class="header__link header__link--dropdown" href="pages/tareasEmpleadoEscritorio.html">Tareas</a>
                             </li>
                             <li class="header__item">
-                                <a class="header__link" href="componentes.html">Componentes</a>
+                                <a class="header__link header__link--dropdown" href="componentes.html">Componentes</a>
                             </li>
                             <li class="header__item header__item--end header__preview">
                                 <label for="rol">Rol</label>
-                                <select id="rol">
+                                <select class="header__preview-select" id="rol">
                                     <option value="empleado">Empleado</option>
                                     <option value="jefe">Jefe</option>
                                 </select>
-                                <label><input id="conHotel" type="checkbox" checked> Con hotel</label>
+                                <label class="header__preview-option"><input class="header__preview-checkbox" id="conHotel" type="checkbox" checked> Con hotel</label>
                             </li>
                         </ul>
                     </li>
                     <li class="header__item">
-                        <button class="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
+                        <button class="theme-toggle header__theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
                     </li>
                     <li class="header__item">
                         <p class="header__user">Usuario</p>
@@ -58,13 +58,13 @@
             </nav>
         </header>
         <main class="dashboard">
-            <h1>Bienvenido, Usuario</h1>
+            <h1 class="dashboard__titulo">Bienvenido, Usuario</h1>
             <section aria-labelledby="titulo-mis-hoteles">
-                <h2 id="titulo-mis-hoteles">Mis hoteles</h2>
-                <article class="hotel-card" aria-live="polite" aria-atomic="true">
-                    <h3 class="hotel-card__title">Hotel asignado</h3>
-                    <footer class="hotel-card__actions">
-                        <a class="button button--primary button--block" id="acceder-hotel" href="pages/tareasEmpleadoEscritorio.html">Acceder</a>
+                <h2 class="dashboard__subtitulo" id="titulo-mis-hoteles">Mis hoteles</h2>
+                <article class="hotel-card hotel-card--inicio" aria-live="polite" aria-atomic="true">
+                    <h3 class="hotel-card__title hotel-card__title--inicio">Hotel asignado</h3>
+                    <footer class="hotel-card__actions hotel-card__actions--inicio">
+                        <a class="button button--primary button--block hotel-card__button hotel-card__button--inicio" id="acceder-hotel" href="pages/tareasEmpleadoEscritorio.html">Acceder</a>
                     </footer>
                 </article>
             </section>

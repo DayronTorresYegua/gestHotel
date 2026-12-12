@@ -72,6 +72,7 @@ export function crearCampo({ tipo, id, etiqueta, ejemplo, autocomplete, icono })
     }
 
     if (icono) {
+        input.classList.add('form-field__input--con-icono');
         const control = document.createElement('span');
         control.className = 'form-field__control';
         control.append(crearIcono(icono, 'form-field__icon'), input);
@@ -83,10 +84,10 @@ export function crearCampo({ tipo, id, etiqueta, ejemplo, autocomplete, icono })
     return label;
 }
 
-function mostrarFormulario(selector, { id, titulo, descripcion, campos, accion, pie, nivelTitulo = 1, prefijoCampos = '' }) {
+function mostrarFormulario(selector, { id, titulo, descripcion, campos, accion, pie, nivelTitulo = 1, prefijoCampos = '', enCatalogo = false }) {
     const contenedor = document.querySelector(selector);
     const seccion = document.createElement('section');
-    seccion.className = 'form-card';
+    seccion.className = enCatalogo ? 'form-card form-card--catalogo' : 'form-card form-card--pagina';
 
     const encabezado = document.createElement('header');
     const tituloFormulario = document.createElement(`h${nivelTitulo}`);
@@ -139,11 +140,12 @@ function mostrarFormulario(selector, { id, titulo, descripcion, campos, accion, 
     contenedor.replaceChildren(seccion);
 }
 
-export function crearFormularioRegistro({ nivelTitulo = 1, rutaPaginas = '' } = {}) {
+export function crearFormularioRegistro({ nivelTitulo = 1, rutaPaginas = '', enCatalogo = false } = {}) {
     mostrarFormulario('#pagina-registro', {
         id: 'register-form',
         titulo: 'Registro de cuenta',
         nivelTitulo,
+        enCatalogo,
         descripcion: 'Complete la información para registrarse.',
         campos: [
             { tipo: 'email', id: 'email', etiqueta: 'Correo', ejemplo: 'Introduzca su correo', autocomplete: 'email', icono: 'correo' },
@@ -159,12 +161,13 @@ export function crearFormularioRegistro({ nivelTitulo = 1, rutaPaginas = '' } = 
     });
 }
 
-export function crearFormularioInicioSesion({ nivelTitulo = 1, rutaPaginas = '', prefijoCampos = '' } = {}) {
+export function crearFormularioInicioSesion({ nivelTitulo = 1, rutaPaginas = '', prefijoCampos = '', enCatalogo = false } = {}) {
     mostrarFormulario('#pagina-inicio-sesion', {
         id: 'login-form',
         titulo: 'Inicio de sesión',
         nivelTitulo,
         prefijoCampos,
+        enCatalogo,
         descripcion: 'Complete la información para iniciar sesión.',
         campos: [
             { tipo: 'text', id: 'nombre', etiqueta: 'Usuario', ejemplo: 'Introduzca su usuario', autocomplete: 'username', icono: 'usuario' },
@@ -179,12 +182,13 @@ export function crearFormularioInicioSesion({ nivelTitulo = 1, rutaPaginas = '',
     });
 }
 
-export function crearFormularioCreacionHotel({ nivelTitulo = 1, prefijoCampos = '' } = {}) {
+export function crearFormularioCreacionHotel({ nivelTitulo = 1, prefijoCampos = '', enCatalogo = false } = {}) {
     mostrarFormulario('#pagina-creacion-hotel', {
         id: 'hotel-form',
         titulo: 'Creación de hotel',
         nivelTitulo,
         prefijoCampos,
+        enCatalogo,
         descripcion: 'Complete la información para crear el hotel.',
         campos: [
             { tipo: 'text', id: 'nombre', etiqueta: 'Nombre del hotel', ejemplo: 'Introduzca el nombre del hotel', autocomplete: 'organization', icono: 'hotel' },
@@ -195,7 +199,7 @@ export function crearFormularioCreacionHotel({ nivelTitulo = 1, prefijoCampos = 
     });
 }
 
-export function mostrarTareas(tareas, { nivelTitulo = 2 } = {}) {
+export function mostrarTareas(tareas, { nivelTitulo = 2, enCatalogo = false } = {}) {
     const contenedor = document.getElementById('listaTareas');
     if (tareas.length === 0) {
         const mensaje = document.createElement('p');
@@ -205,10 +209,11 @@ export function mostrarTareas(tareas, { nivelTitulo = 2 } = {}) {
     }
 
     const lista = document.createElement('ul');
-    lista.className = 'tareas';
+    lista.className = enCatalogo ? 'tareas tareas--catalogo' : 'tareas tareas--panel';
 
     for (const tarea of tareas) {
         const elemento = document.createElement('li');
+        elemento.className = enCatalogo ? 'tareas__item' : 'tareas__item tareas__item--panel';
         const tarjeta = document.createElement('article');
         tarjeta.className = 'tarea';
 

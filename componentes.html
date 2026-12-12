@@ -13,13 +13,13 @@
             <nav class="header" aria-label="Principal">
                 <ul class="header__list header__list--wrap">
                     <li class="header__item">
-                        <a href="index.html"><img class="header__logo" src="assets/icono.png" alt="Inicio"></a>
+                        <a class="header__logo-link" href="index.html"><img class="header__logo" src="assets/icono.png" alt="Inicio"></a>
                     </li>
                     <li class="header__item">
                         <a class="header__link" href="index.html">Inicio</a>
                     </li>
                     <li class="header__item header__item--end">
-                        <button class="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
+                        <button class="theme-toggle header__theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
                     </li>
                     <li class="header__item">
                         <p class="header__user">Usuario</p>
@@ -29,76 +29,76 @@
         </header>
         <main class="component-catalog">
             <header>
-                <h1>Catálogo de componentes</h1>
+                <h1 class="component-catalog__title">Catálogo de componentes</h1>
                 <p>Usa el botón de tema para ver los ejemplos en claro y oscuro. Pasa el puntero por los botones y pulsa Tab para ver los estados interactivos.</p>
             </header>
 
-            <section aria-labelledby="catalogo-selector-tema">
-                <h2 id="catalogo-selector-tema">Selector de tema</h2>
+            <section class="component-catalog__section" aria-labelledby="catalogo-selector-tema">
+                <h2 class="component-catalog__section-title" id="catalogo-selector-tema">Selector de tema</h2>
                 <p>La luna activa el modo oscuro y el sol vuelve al modo claro.</p>
                 <button class="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
             </section>
 
-            <section aria-labelledby="catalogo-boton">
-                <h2 id="catalogo-boton">Botón a todo el ancho</h2>
+            <section class="component-catalog__section" aria-labelledby="catalogo-boton">
+                <h2 class="component-catalog__section-title" id="catalogo-boton">Botón a todo el ancho</h2>
                 <a class="button button--primary button--block" id="catalogo-acceso-hotel" href="pages/tareasEmpleadoEscritorio.html">Acceder</a>
             </section>
 
-            <section aria-labelledby="catalogo-campo">
-                <h2 id="catalogo-campo">Campos de formulario</h2>
+            <section class="component-catalog__section" aria-labelledby="catalogo-campo">
+                <h2 class="component-catalog__section-title" id="catalogo-campo">Campos de formulario</h2>
                 <div class="component-catalog__examples" id="catalogo-campos"></div>
             </section>
 
-            <section aria-labelledby="catalogo-formulario">
-                <h2 id="catalogo-formulario">Tarjeta de formulario</h2>
+            <section class="component-catalog__section" aria-labelledby="catalogo-formulario">
+                <h2 class="component-catalog__section-title" id="catalogo-formulario">Tarjeta de formulario</h2>
                 <div class="component-catalog__examples">
                     <div class="component-catalog__example">
                         <h3>Registro</h3>
-                        <div id="pagina-registro"></div>
+                        <div class="component-catalog__example-content" id="pagina-registro"></div>
                     </div>
                     <div class="component-catalog__example">
                         <h3>Inicio de sesión</h3>
-                        <div id="pagina-inicio-sesion"></div>
+                        <div class="component-catalog__example-content" id="pagina-inicio-sesion"></div>
                     </div>
                     <div class="component-catalog__example">
                         <h3>Creación de hotel</h3>
-                        <div id="pagina-creacion-hotel"></div>
+                        <div class="component-catalog__example-content" id="pagina-creacion-hotel"></div>
                     </div>
                 </div>
             </section>
 
-            <section aria-labelledby="catalogo-hotel">
-                <h2 id="catalogo-hotel">Tarjeta de hotel</h2>
+            <section class="component-catalog__section" aria-labelledby="catalogo-hotel">
+                <h2 class="component-catalog__section-title" id="catalogo-hotel">Tarjeta de hotel</h2>
                 <div class="component-catalog__examples" id="catalogo-tarjetas-hotel">
                     <div class="component-catalog__example">
                         <h3>Empleado con hotel</h3>
-                        <div data-rol="empleado" data-con-hotel></div>
+                        <div class="component-catalog__example-content" data-rol="empleado" data-con-hotel></div>
                     </div>
                     <div class="component-catalog__example">
                         <h3>Empleado sin hotel</h3>
-                        <div data-rol="empleado"></div>
+                        <div class="component-catalog__example-content" data-rol="empleado"></div>
                     </div>
                     <div class="component-catalog__example">
                         <h3>Jefe con hotel</h3>
-                        <div data-rol="jefe" data-con-hotel></div>
+                        <div class="component-catalog__example-content" data-rol="jefe" data-con-hotel></div>
                     </div>
                     <div class="component-catalog__example">
                         <h3>Jefe sin hotel</h3>
-                        <div data-rol="jefe"></div>
+                        <div class="component-catalog__example-content" data-rol="jefe"></div>
                     </div>
                 </div>
                 <template id="catalogo-plantilla-hotel">
                     <article class="hotel-card">
                         <h4 class="hotel-card__title"></h4>
-                        <footer class="hotel-card__actions">
-                            <a class="button button--primary button--block"></a>
+                        <footer class="hotel-card__actions hotel-card__actions--catalogo">
+                            <a class="button button--primary button--block hotel-card__button"></a>
                         </footer>
                     </article>
                 </template>
             </section>
 
-            <section aria-labelledby="catalogo-tarea">
-                <h2 id="catalogo-tarea">Tarjeta de tarea</h2>
+            <section class="component-catalog__section" aria-labelledby="catalogo-tarea">
+                <h2 class="component-catalog__section-title" id="catalogo-tarea">Tarjeta de tarea</h2>
                 <div id="listaTareas"></div>
             </section>
         </main>

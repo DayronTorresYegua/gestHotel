@@ -65,8 +65,8 @@
         gap: var(--space-96) clamp(var(--space-32), 5vw, var(--space-76));
     }
 
-    .panel-jefe__acciones .panel-jefe__boton {
+    .panel-jefe__boton {
+        --button-font-size: var(--font-size-20);
         min-height: var(--button-min-height-large);
-        font-size: var(--font-size-20);
     }
 }
