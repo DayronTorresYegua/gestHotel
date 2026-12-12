@@ -65,12 +65,21 @@
 }
 
 body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--background-color);
   color: var(--color-text-primary);
 }
 
 a {
   text-decoration: none;
+}
+
+body > main {
+  align-self: center;
 }
 
 h1 {
@@ -86,6 +95,7 @@ h2 {
 }
 
 .dashboard {
+  width: 100%;
   max-width: 65%;
   margin: var(--space-32) auto;
   padding: 0 var(--space-16);
@@ -94,12 +104,11 @@ h2 {
 @media (max-width: 48rem) {
   .dashboard {
     max-width: 36rem;
-    margin-block: clamp(var(--space-40), 9svh, var(--space-76));
     padding-inline: clamp(var(--space-16), 7vw, var(--space-32));
   }
   .dashboard h1 {
     padding: 0;
-    margin-block-end: clamp(var(--space-40), 12svh, var(--space-112));
+    margin-block-end: var(--space-32);
     font-size: clamp(var(--font-size-24), 8vw, var(--font-size-32));
     font-weight: var(--font-weight-regular);
   }
@@ -198,42 +207,47 @@ h2 {
 }
 
 .panel-tareas__lista {
-  padding: var(--space-24);
+  max-height: clamp(18rem, 58dvh, 36rem);
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+  padding: var(--space-32) var(--space-24);
   border: 1px solid var(--color-border);
   border-radius: var(--radius16);
 }
 
 .tareas {
   display: grid;
-  gap: var(--space-24) var(--space-40);
   list-style: none;
 }
 
-.tareas > li {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
+.panel-tareas .tareas {
+  --columnas: 1;
+  --separacion: var(--space-40);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-48) var(--separacion);
+}
+
+.panel-tareas .tareas > li {
+  flex-basis: calc((100% + var(--separacion)) / var(--columnas) - var(--separacion));
+  min-width: 0;
 }
 
 @media (min-width: 40rem) {
   .panel-tareas {
     width: min(80%, var(--panel-max-width));
   }
-  .tareas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .panel-tareas .tareas {
+    --columnas: 2;
   }
 }
 @media (min-width: 64rem) {
-  .panel-tareas {
-    margin-block-start: var(--space-48);
-  }
   .panel-tareas__lista {
-    max-height: 32rem;
-    overflow: auto;
     padding-inline: clamp(var(--space-32), 8vw, var(--space-112));
   }
-  .tareas {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .panel-tareas .tareas {
+    --columnas: 3;
   }
 }
 @media (max-width: 40rem) {
@@ -245,12 +259,8 @@ h2 {
     font-size: var(--font-size-32);
   }
   .panel-tareas__lista {
-    padding: clamp(var(--space-16), 7vw, var(--space-32));
+    padding: var(--space-24) var(--space-16);
     overflow-wrap: anywhere;
-  }
-  .panel-tareas .tarea__boton {
-    width: 100%;
-    min-height: var(--button-min-height);
   }
 }
 .panel-jefe {
@@ -279,7 +289,6 @@ h2 {
 
 @media (max-width: 48rem) {
   .panel-jefe {
-    margin-block-start: clamp(var(--space-40), 9svh, var(--space-76));
     padding-inline: var(--space-8);
   }
   .panel-jefe__titulo {
@@ -307,9 +316,6 @@ h2 {
   }
 }
 @media (min-width: 64rem) {
-  .panel-jefe {
-    margin-block-start: clamp(var(--space-96), 12vw, var(--space-176));
-  }
   .panel-jefe__titulo {
     margin-block-end: var(--space-96);
   }
@@ -689,7 +695,6 @@ h2 {
 
 @media (max-width: 40rem) {
   main > .form-card {
-    margin-block: clamp(var(--space-24), 9svh, var(--space-96)) var(--space-32);
     padding: var(--space-24) clamp(var(--space-16), 5vw, var(--space-24));
   }
   .form-card__submit {
@@ -704,17 +709,14 @@ h2 {
   }
 }
 .tarea {
+  container: tarea/inline-size;
+  overflow-wrap: anywhere;
   display: grid;
-  justify-items: start;
-  align-items: start;
+  height: 100%;
+  grid-template-rows: auto 1fr auto;
+  place-items: start;
   gap: var(--space-16);
   line-height: var(--line-height-body);
-}
-
-.tareas .tarea {
-  grid-row: 1/-1;
-  grid-template-rows: subgrid;
-  row-gap: normal;
 }
 
 .tarea__titulo {
@@ -730,6 +732,16 @@ h2 {
 
 .tarea__boton {
   padding: var(--space-12) var(--space-16);
+}
+
+@container tarea (max-width: 20rem) {
+  .tarea__titulo {
+    font-size: var(--font-size-20);
+  }
+  .tarea__boton {
+    width: 100%;
+    min-height: var(--button-min-height);
+  }
 }
 
 /*# sourceMappingURL=main.css.map */

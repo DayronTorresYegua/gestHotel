@@ -24,7 +24,6 @@
 
 @media (max-width: 48rem) {
     .panel-jefe {
-        margin-block-start: clamp(var(--space-40), 9svh, var(--space-76));
         padding-inline: var(--space-8);
     }
 
@@ -58,10 +57,6 @@
 }
 
 @media (min-width: 64rem) {
-    .panel-jefe {
-        margin-block-start: clamp(var(--space-96), 12vw, var(--space-176));
-    }
-
     .panel-jefe__titulo {
         margin-block-end: var(--space-96);
     }

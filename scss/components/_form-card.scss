@@ -56,7 +56,6 @@
 
 @media (max-width: 40rem) {
     main > .form-card {
-        margin-block: clamp(var(--space-24), 9svh, var(--space-96)) var(--space-32);
         padding: var(--space-24) clamp(var(--space-16), 5vw, var(--space-24));
     }
 

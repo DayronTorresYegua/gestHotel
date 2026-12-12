@@ -1,15 +1,12 @@
 .tarea {
+    container: tarea / inline-size;
+    overflow-wrap: anywhere;
     display: grid;
-    justify-items: start;
-    align-items: start;
+    height: 100%;
+    grid-template-rows: auto 1fr auto;
+    place-items: start;
     gap: var(--space-16);
     line-height: var(--line-height-body);
-}
-
-.tareas .tarea {
-    grid-row: 1 / -1;
-    grid-template-rows: subgrid;
-    row-gap: normal;
 }
 
 .tarea__titulo {
@@ -25,4 +22,15 @@
 
 .tarea__boton {
     padding: var(--space-12) var(--space-16);
+}
+
+@container tarea (max-width: 20rem) {
+    .tarea__titulo {
+        font-size: var(--font-size-20);
+    }
+
+    .tarea__boton {
+        width: 100%;
+        min-height: var(--button-min-height);
+    }
 }

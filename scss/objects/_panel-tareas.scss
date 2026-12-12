@@ -12,21 +12,32 @@
 }
 
 .panel-tareas__lista {
-    padding: var(--space-24);
+    max-height: clamp(18rem, 58dvh, 36rem);
+    overflow: auto;
+    scrollbar-gutter: stable both-edges;
+    padding: var(--space-32) var(--space-24);
     border: 1px solid var(--color-border);
     border-radius: var(--radius16);
 }
 
 .tareas {
     display: grid;
-    gap: var(--space-24) var(--space-40);
     list-style: none;
 }
 
-.tareas > li {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
+.panel-tareas .tareas {
+    --columnas: 1;
+    --separacion: var(--space-40);
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--space-48) var(--separacion);
+}
+
+.panel-tareas .tareas > li {
+    flex-basis: calc((100% + var(--separacion)) / var(--columnas) - var(--separacion));
+    min-width: 0;
 }
 
 @media (min-width: 40rem) {
@@ -34,24 +45,18 @@
         width: min(80%, var(--panel-max-width));
     }
 
-    .tareas {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .panel-tareas .tareas {
+        --columnas: 2;
     }
 }
 
 @media (min-width: 64rem) {
-    .panel-tareas {
-        margin-block-start: var(--space-48);
-    }
-
     .panel-tareas__lista {
-        max-height: 32rem;
-        overflow: auto;
         padding-inline: clamp(var(--space-32), 8vw, var(--space-112));
     }
 
-    .tareas {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .panel-tareas .tareas {
+        --columnas: 3;
     }
 }
 
@@ -66,12 +71,7 @@
     }
 
     .panel-tareas__lista {
-        padding: clamp(var(--space-16), 7vw, var(--space-32));
+        padding: var(--space-24) var(--space-16);
         overflow-wrap: anywhere;
-    }
-
-    .panel-tareas .tarea__boton {
-        width: 100%;
-        min-height: var(--button-min-height);
     }
 }

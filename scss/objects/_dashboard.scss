@@ -1,4 +1,5 @@
 .dashboard {
+    width: 100%;
     max-width: 65%;
     margin: var(--space-32) auto;
     padding: 0 var(--space-16);
@@ -7,12 +8,11 @@
 @media (max-width: 48rem) {
     .dashboard {
         max-width: 36rem;
-        margin-block: clamp(var(--space-40), 9svh, var(--space-76));
         padding-inline: clamp(var(--space-16), 7vw, var(--space-32));
 
         h1 {
             padding: 0;
-            margin-block-end: clamp(var(--space-40), 12svh, var(--space-112));
+            margin-block-end: var(--space-32);
             font-size: clamp(var(--font-size-24), 8vw, var(--font-size-32));
             font-weight: var(--font-weight-regular);
         }
