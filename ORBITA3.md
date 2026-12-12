@@ -4,8 +4,8 @@
 
 | Qué | Enlace |
 |---|---|
-| Aplicación publicada | |
-| Página de componentes | |
+| Aplicación publicada | [Aplicacion](https://dayrontorresyegua.github.io/gestHotel/index.html) |
+| Página de componentes | [Componentes](https://dayrontorresyegua.github.io/gestHotel/componentes.html) |
 | Archivo de Figma (versión "Entrega Órbita 2") | [Enlace a figma](https://www.figma.com/design/fXkjqkbQOoF6tKuPvWUBe0/Proyecto-interfaz-web?node-id=731-291&p=f&t=gT5mt2DqhnYH4RIZ-0) |
 
 ## Decisiones
