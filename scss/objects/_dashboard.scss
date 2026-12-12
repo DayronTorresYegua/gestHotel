@@ -3,3 +3,19 @@
     margin: var(--space-32) auto;
     padding: 0 var(--space-16);
 }
+
+@media (max-width: 48rem) {
+    .dashboard {
+        max-width: 100%;
+
+        .hotel-card__title {
+            text-align: center;
+            padding-inline: 0;
+            margin-inline: 0;
+        }
+
+        .hotel-card__actions {
+            width: 100%;
+        }
+    }
+}

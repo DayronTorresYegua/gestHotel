@@ -33,7 +33,15 @@
                     <li class="header__item">
                         <a class="header__link" href="componentes.html">Componentes</a>
                     </li>
-                    <li class="header__item header__item--end">
+                    <li class="header__item header__item--end header__preview">
+                        <label for="rol">Rol</label>
+                        <select id="rol">
+                            <option value="empleado">Empleado</option>
+                            <option value="jefe">Jefe</option>
+                        </select>
+                        <label><input id="conHotel" type="checkbox" checked> Con hotel</label>
+                    </li>
+                    <li class="header__item">
                         <button class="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
                     </li>
                     <li class="header__item">
@@ -46,7 +54,7 @@
             <h1>Bienvenido, Usuario</h1>
             <section aria-labelledby="titulo-mis-hoteles">
                 <h2 id="titulo-mis-hoteles">Mis hoteles</h2>
-                <article class="hotel-card">
+                <article class="hotel-card" aria-live="polite" aria-atomic="true">
                     <h3 class="hotel-card__title">Hotel asignado</h3>
                     <footer class="hotel-card__actions">
                         <a class="button button--primary button--block" id="acceder-hotel" href="pages/tareasEmpleadoEscritorio.html">Acceder</a>

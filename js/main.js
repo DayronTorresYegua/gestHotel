@@ -1,9 +1,13 @@
 import * as ui from './ui.js';
 import {tareas} from './datos.js'
 document.addEventListener('DOMContentLoaded', () => {
-    const accesoHotel = document.querySelector('#acceder-hotel');
-    if (accesoHotel) {
-        ui.anadirFlecha(accesoHotel);
+    const rol = document.querySelector('#rol');
+    const conHotel = document.querySelector('#conHotel');
+    if (rol && conHotel) {
+        const actualizarHotel = () => ui.mostrarHotel(rol.value, conHotel.checked);
+        rol.addEventListener('change', actualizarHotel);
+        conHotel.addEventListener('change', actualizarHotel);
+        window.addEventListener('pageshow', actualizarHotel);
     }
 
     if (document.querySelector('#pagina-registro')) {

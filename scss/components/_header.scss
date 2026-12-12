@@ -28,6 +28,38 @@
     margin-inline-start: auto;
 }
 
+.header__preview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-weight: var(--font-weight-medium);
+
+    select {
+        padding: var(--space-8);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius8);
+        background: var(--background-color);
+        color: inherit;
+        font: inherit;
+    }
+
+    input {
+        accent-color: var(--primary-color);
+        width: 1rem;
+        height: 1rem;
+        vertical-align: middle;
+        margin-inline-start: var(--space-8);
+    }
+}
+
+@media (max-width: 48rem) {
+    .header__preview {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
 .header__logo {
     width: var(--size-logo);
     height: var(--size-logo);

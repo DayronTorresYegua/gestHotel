@@ -31,6 +31,29 @@ export function anadirFlecha(accion) {
     accion.append(crearIcono('flecha', 'button__icon'));
 }
 
+export function mostrarHotel(rol, conHotel) {
+    const titulo = document.querySelector('.hotel-card__title');
+    const acciones = document.querySelector('.hotel-card__actions');
+    const enlace = document.querySelector('#acceder-hotel');
+    acciones.hidden = rol === 'empleado' && !conHotel;
+
+    if (rol === 'empleado') {
+        titulo.textContent = conHotel ? 'Hotel asignado' : 'No hay hoteles asignados';
+        enlace.textContent = 'Acceder';
+        enlace.href = 'pages/tareasEmpleadoEscritorio.html';
+    } else if (conHotel) {
+        titulo.textContent = 'Hotel creado';
+        enlace.textContent = 'Gestionar hotel';
+        enlace.href = 'pages/panelGestionJefeEscritorio.html';
+    } else {
+        titulo.textContent = 'No hay hoteles creados';
+        enlace.textContent = 'Crear hotel';
+        enlace.href = 'pages/creacionHotelEscritorio.html';
+    }
+
+    anadirFlecha(enlace);
+}
+
 export function crearCampo({ tipo, id, etiqueta, ejemplo, autocomplete, icono }) {
     const label = document.createElement('label');
     label.className = 'form-field';
