@@ -19,9 +19,7 @@
                         <a class="header__link" href="../index.html">Inicio</a>
                     </li>
                     <li class="header__item header__item--end">
-                        <button class="header__theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false">
-                            <img class="header__theme-icon" src="../assets/luna.png" alt="">
-                        </button>
+                        <button class="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
                     </li>
                     <li class="header__item">
                         <p class="header__user">Usuario</p>
@@ -32,7 +30,7 @@
         <main class="panel-tareas">
             <h1 class="panel-tareas__titulo" id="titulo-tareas">Tareas</h1>
 
-            <section class="panel-tareas__lista" id="listaTareas" aria-labelledby="titulo-tareas" tabindex="0"></section>
+            <div class="panel-tareas__lista" id="listaTareas" role="region" aria-labelledby="titulo-tareas" tabindex="0"></div>
         </main>
     </body>
 </html>

@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "../tools/functions" as *;
 
 $primitives: (
@@ -26,7 +27,7 @@ $semantic-dark: (
     "color-text-primary": "blue-400",
     "color-text-secondary": "blue-400",
     "color-text-on-primary": "blue-700",
-    "color-border": "blue-500"
+    "color-border": "blue-400"
 );
 
 $radius: (
@@ -67,17 +68,12 @@ $typography: (
     "font-size-44": rem(44px),
     "font-size-48": rem(48px),
     "font-size-56": rem(56px),
-    "line-height-20": rem(20px),
-    "line-height-24": rem(24px),
-    "line-height-32": rem(32px),
-    "line-height-40": rem(40px),
-    "line-height-48": rem(48px),
-    "line-height-56": rem(56px),
-    "line-height-64": rem(64px),
+    "line-height-control": 1.25,
+    "line-height-body": 1.5,
+    "line-height-title": math.div(32, 24),
+    "line-height-display-tight": math.div(40, 36),
+    "line-height-display": 1.2,
     "font-weight-regular": 400,
     "font-weight-medium": 500,
     "font-weight-bold": 700
 );
-
-$icon-theme-mode-light: "Light";
-$icon-theme-mode-dark: "Dark";

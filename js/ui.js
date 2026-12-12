@@ -60,7 +60,7 @@ export function crearCampo({ tipo, id, etiqueta, ejemplo, autocomplete, icono })
     return label;
 }
 
-function mostrarFormulario(selector, { id, titulo, descripcion, campos, accion, pie, nivelTitulo = 1 }) {
+function mostrarFormulario(selector, { id, titulo, descripcion, campos, accion, pie, nivelTitulo = 1, prefijoCampos = '' }) {
     const contenedor = document.querySelector(selector);
     const seccion = document.createElement('section');
     seccion.className = 'form-card';
@@ -89,7 +89,7 @@ function mostrarFormulario(selector, { id, titulo, descripcion, campos, accion, 
     boton.className = 'button button--primary button--block form-card__submit';
     boton.textContent = accion;
     anadirFlecha(boton);
-    formulario.append(...campos.map(crearCampo), boton);
+    formulario.append(...campos.map(campo => crearCampo({ ...campo, id: prefijoCampos + campo.id })), boton);
 
     formulario.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -154,10 +154,12 @@ export function crearFormularioInicioSesion() {
     });
 }
 
-export function crearFormularioCreacionHotel() {
+export function crearFormularioCreacionHotel({ nivelTitulo = 1, prefijoCampos = '' } = {}) {
     mostrarFormulario('#pagina-creacion-hotel', {
         id: 'hotel-form',
         titulo: 'Creación de hotel',
+        nivelTitulo,
+        prefijoCampos,
         descripcion: 'Complete la información para crear el hotel.',
         campos: [
             { tipo: 'text', id: 'nombre', etiqueta: 'Nombre del hotel', ejemplo: 'Introduzca el nombre del hotel', autocomplete: 'organization', icono: 'hotel' },

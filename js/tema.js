@@ -1,10 +1,12 @@
-const botonTema = document.querySelector('.header__theme-toggle');
+const botonesTema = document.querySelectorAll('.theme-toggle');
 const raiz = document.documentElement;
 const claveTema = 'tema';
 
 function aplicarTema(tema) {
     raiz.dataset.theme = tema;
-    botonTema.setAttribute('aria-pressed', String(tema === 'dark'));
+    for (const boton of botonesTema) {
+        boton.setAttribute('aria-pressed', String(tema === 'dark'));
+    }
 }
 
 let temaGuardado;
@@ -16,7 +18,7 @@ try {
 
 aplicarTema(temaGuardado === 'dark' ? 'dark' : 'light');
 
-botonTema.addEventListener('click', () => {
+function alternarTema() {
     const tema = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
     aplicarTema(tema);
 
@@ -25,4 +27,8 @@ botonTema.addEventListener('click', () => {
     } catch {
         // El cambio sigue aplicado en la página actual.
     }
-});
+}
+
+for (const boton of botonesTema) {
+    boton.addEventListener('click', alternarTema);
+}

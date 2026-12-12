@@ -23,3 +23,10 @@
 ## Uso de IA y pendientes
 
 Cómo has usado la IA (el detalle, en el `CHANGELOG.md`) y qué ha quedado sin terminar.
+
+IA usada hasta el momento ha sido:
+- Para pedirle que escriba los tokens de figma a texto
+
+- Para traducir la guia de estilos a un mismo idioma ya que estaba mezclado
+
+- Pedirle que me de el html saliente de cada pagina para validarlo en w3s

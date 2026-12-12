@@ -6,6 +6,7 @@
         <title>Componentes · Hotel</title>
         <link rel="stylesheet" href="css/main.css">
         <script defer src="js/tema.js"></script>
+        <script type="module" src="js/componentes.js"></script>
     </head>
     <body>
         <header>
@@ -18,13 +19,54 @@
                         <a class="header__link" href="index.html">Inicio</a>
                     </li>
                     <li class="header__item header__item--end">
-                        <button class="header__theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false">
-                            <img class="header__theme-icon" src="assets/luna.png" alt="">
-                        </button>
+                        <button class="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
+                    </li>
+                    <li class="header__item">
+                        <p class="header__user">Usuario</p>
                     </li>
                 </ul>
             </nav>
         </header>
-        <main class="component-catalog"></main>
+        <main class="component-catalog">
+            <header>
+                <h1>Catálogo de componentes</h1>
+                <p>Usa el botón de tema para ver los ejemplos en claro y oscuro. Pasa el puntero por los botones y pulsa Tab para ver los estados interactivos.</p>
+            </header>
+
+            <section aria-labelledby="catalogo-selector-tema">
+                <h2 id="catalogo-selector-tema">Selector de tema</h2>
+                <p>La luna activa el modo oscuro y el sol vuelve al modo claro.</p>
+                <button class="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
+            </section>
+
+            <section aria-labelledby="catalogo-boton">
+                <h2 id="catalogo-boton">Botón de acceso</h2>
+                <a class="button button--primary button--block" id="catalogo-acceso-hotel" href="pages/tareasEmpleadoEscritorio.html">Acceder</a>
+            </section>
+
+            <section aria-labelledby="catalogo-campo">
+                <h2 id="catalogo-campo">Campo de formulario</h2>
+                <div id="catalogo-campo-correo"></div>
+            </section>
+
+            <section aria-labelledby="catalogo-formulario">
+                <h2 id="catalogo-formulario">Tarjeta de formulario</h2>
+                <div class="component-catalog__examples">
+                    <div class="component-catalog__example">
+                        <h3>Con enlace al pie</h3>
+                        <div id="pagina-registro"></div>
+                    </div>
+                    <div class="component-catalog__example">
+                        <h3>Sin enlace al pie</h3>
+                        <div id="pagina-creacion-hotel"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="catalogo-tarea">
+                <h2 id="catalogo-tarea">Tarjeta de tarea</h2>
+                <div id="listaTareas"></div>
+            </section>
+        </main>
     </body>
 </html>

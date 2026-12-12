@@ -27,3 +27,22 @@
 - Responde que para hacerlo debía de configurar bien las interacciones al hacer click
 - Se conserva la solución que me da que es que dentro de un condicional establecer en cada parte la interaccion de cambiar a "Modo Oscuro o "Modo Claro"
 - Se cambia el funcionamiento antiguo que tenia un cambiar a "Modo oscuro" de forma global que esto hacia que no se cambiara de vuelta al modo claro
+
+## 13-12-2026 · Cierre de la Órbita 3
+
+- En esta órbita usé la IA para pasar los tokens de Figma a texto, unificar el idioma de la guía de estilos y preparar el HTML de cada página para su validación.
+---
+- Le pedí a la IA que transcribiera los tokens de Figma para poder consultarlos durante la maquetación.
+- La IA devolvió los nombres y los valores de los tokens en formato de texto.
+- Conservé los nombres y los valores de Figma como referencia para el código.
+- El cambio fue tener los tokens también en texto para poder consultarlos durante el trabajo con Sass.
+---
+- Le pedí a la IA que pusiera la guía de estilos en un mismo idioma porque había partes escritas en idiomas distintos.
+- La IA tradujo esas partes para que la guía se pudiera leer en un solo idioma.
+- Conservé las decisiones de diseño que ya estaban recogidas en la guía.
+- El cambio fue unificar el idioma del texto de la guía.
+---
+- Le pedí a la IA que me diera el HTML resultante de cada página para poder pasarlo por el validador del W3C.
+- La IA devolvió el código HTML de cada página por separado.
+- Conservé el HTML de las páginas como material para la comprobación.
+- El cambio fue preparar el código de cada página por separado para poder validarlas individualmente.

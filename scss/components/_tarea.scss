@@ -3,7 +3,7 @@
     justify-items: start;
     align-items: start;
     gap: var(--space-16);
-    line-height: var(--line-height-24);
+    line-height: var(--line-height-body);
 }
 
 .tareas .tarea {
@@ -16,7 +16,7 @@
     padding: 0;
     font-size: var(--font-size-24);
     font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-32);
+    line-height: var(--line-height-title);
 }
 
 .tarea__estado {

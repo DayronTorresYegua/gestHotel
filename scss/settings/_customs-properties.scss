@@ -2,8 +2,12 @@
 @use "tokens";
 
 :root {
-    @each $name, $primitive in tokens.$semantic {
-        --#{$name}: #{map.get(tokens.$primitives, $primitive)};
+    color-scheme: light;
+
+    @each $name, $light-primitive in tokens.$semantic {
+        $light-color: map.get(tokens.$primitives, $light-primitive);
+        $dark-color: map.get(tokens.$primitives, map.get(tokens.$semantic-dark, $name));
+        --#{$name}: light-dark(#{$light-color}, #{$dark-color});
     }
 
     @each $group in tokens.$radius, tokens.$typography, tokens.$spacing, tokens.$sizes {
@@ -11,14 +15,8 @@
             --#{$name}: #{$value};
         }
     }
-
-    --icon-theme-mode: #{tokens.$icon-theme-mode-light};
 }
 
 :root[data-theme="dark"] {
-    @each $name, $primitive in tokens.$semantic-dark {
-        --#{$name}: #{map.get(tokens.$primitives, $primitive)};
-    }
-
-    --icon-theme-mode: #{tokens.$icon-theme-mode-dark};
+    color-scheme: dark;
 }
