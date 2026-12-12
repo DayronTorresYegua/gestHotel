@@ -31,10 +31,10 @@ export function anadirFlecha(accion) {
     accion.append(crearIcono('flecha', 'button__icon'));
 }
 
-export function mostrarHotel(rol, conHotel) {
-    const titulo = document.querySelector('.hotel-card__title');
-    const acciones = document.querySelector('.hotel-card__actions');
-    const enlace = document.querySelector('#acceder-hotel');
+export function mostrarHotel(rol, conHotel, tarjeta = document.querySelector('.hotel-card')) {
+    const titulo = tarjeta.querySelector('.hotel-card__title');
+    const acciones = tarjeta.querySelector('.hotel-card__actions');
+    const enlace = acciones.querySelector('a');
     acciones.hidden = rol === 'empleado' && !conHotel;
 
     if (rol === 'empleado') {
@@ -159,10 +159,12 @@ export function crearFormularioRegistro({ nivelTitulo = 1, rutaPaginas = '' } = 
     });
 }
 
-export function crearFormularioInicioSesion() {
+export function crearFormularioInicioSesion({ nivelTitulo = 1, rutaPaginas = '', prefijoCampos = '' } = {}) {
     mostrarFormulario('#pagina-inicio-sesion', {
         id: 'login-form',
         titulo: 'Inicio de sesión',
+        nivelTitulo,
+        prefijoCampos,
         descripcion: 'Complete la información para iniciar sesión.',
         campos: [
             { tipo: 'text', id: 'nombre', etiqueta: 'Usuario', ejemplo: 'Introduzca su usuario', autocomplete: 'username', icono: 'usuario' },
@@ -171,7 +173,7 @@ export function crearFormularioInicioSesion() {
         accion: 'Iniciar sesión',
         pie: {
             pregunta: '¿No tiene cuenta?',
-            href: 'registroEscritorio.html',
+            href: `${rutaPaginas}registroEscritorio.html`,
             accion: 'Registrarse'
         }
     });
@@ -187,7 +189,7 @@ export function crearFormularioCreacionHotel({ nivelTitulo = 1, prefijoCampos = 
         campos: [
             { tipo: 'text', id: 'nombre', etiqueta: 'Nombre del hotel', ejemplo: 'Introduzca el nombre del hotel', autocomplete: 'organization', icono: 'hotel' },
             { tipo: 'text', id: 'codigo', etiqueta: 'Código del hotel', ejemplo: 'Introduzca el código del hotel', icono: 'codigo' },
-            { tipo: 'password', id: 'password', etiqueta: 'Contraseña', ejemplo: 'Introduzca su contraseña', icono: 'contrasena' }
+            { tipo: 'email', id: 'email', etiqueta: 'Correo', ejemplo: 'Introduzca su correo', autocomplete: 'email', icono: 'correo' }
         ],
         accion: 'Crear hotel'
     });

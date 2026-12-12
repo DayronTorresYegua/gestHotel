@@ -46,6 +46,10 @@
     margin: 0;
 }
 
+.component-catalog .hotel-card__actions {
+    width: 100%;
+}
+
 @media (max-width: 40rem) {
     .component-catalog {
         overflow-wrap: anywhere;

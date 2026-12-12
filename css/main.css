@@ -185,6 +185,10 @@ h2 {
   margin: 0;
 }
 
+.component-catalog .hotel-card__actions {
+  width: 100%;
+}
+
 @media (max-width: 40rem) {
   .component-catalog {
     overflow-wrap: anywhere;
@@ -705,7 +709,7 @@ h2 {
     text-decoration: underline;
   }
   .form-field__input::placeholder {
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
 }
 .tarea {
